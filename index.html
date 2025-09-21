@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manyaaa - My Bestie</title>
+  <style>
+    body {
+      background: #e3f2fd;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .container {
+      max-width: 500px;
+      margin: 60px auto;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 8px 32px rgba(33, 150, 243, 0.18);
+      padding: 32px 24px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    h1 {
+      color: #1976d2;
+      font-size: 2.2em;
+      margin-bottom: 10px;
+    }
+    .emoji {
+      font-size: 2em;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+      gap: 12px;
+    }
+    .tab-btn {
+      background: #e3f2fd;
+      color: #1976d2;
+      border: none;
+      font-weight: bold;
+      padding: 8px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1em;
+      transition: background 0.2s, color 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: #1976d2;
+      color: #fff;
+    }
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.5s;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0;}
+      to { opacity: 1;}
+    }
+    .poem {
+      font-size: 1.1em;
+      color: #1976d2;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+    .flying-heart {
+      position: fixed;
+      left: 50%;
+      bottom: 40px;
+      width: 40px;
+      height: 40px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 999;
+      animation: flyHeart 2s linear forwards;
+    }
+    @keyframes flyHeart {
+      0% { opacity: 1; transform: translateX(-50%) scale(1) translateY(0);}
+      80% { opacity: 1; }
+      100% { opacity: 0; transform: translateX(-50%) scale(1.5) translateY(-400px);}
+    }
+    .heart-btn {
+      background: #ff4081;
+      color: #fff;
+      border: none;
+      border-radius: 24px;
+      padding: 12px 28px;
+      font-size: 1.2em;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(255, 64, 129, 0.15);
+      transition: background 0.2s;
+    }
+    .heart-btn:hover {
+      background: #c51162;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome to Manyaaa's World! 💙</h1>
+    <span class="emoji">😊💖🌸</span>
+    <button class="heart-btn" onclick="createFlyingHeart()">Send a Flying Heart 💖</button>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('bio', event)">Her Bio</button>
+      <button class="tab-btn" onclick="showTab('poem', event)">Poem</button>
+      <button class="tab-btn" onclick="showTab('kdrama', event)">Korean Drama</button>
+    </div>
+    <div id="bio" class="tab-content active">
+      <h2>Her Bio 😇</h2>
+      <span class="emoji">🌷💙</span>
+      <p>
+        She is an introvert with others,<br>
+        but with me, she’s the most extrovert person ever!<br>
+        <b>Bestie vibes only!</b>
+      </p>
+    </div>
+    <div id="poem" class="tab-content">
+      <h2>Poem for My Bestie 💙</h2>
+      <span class="emoji">🌸💖</span>
+      <div class="poem">
+        In a world of endless faces,<br>
+        You’re the one who truly stays.<br>
+        My laughter, my comfort, my safe place,<br>
+        With you, every moment’s a beautiful phase.<br>
+        <br>
+        You’re the secret keeper, the midnight call,<br>
+        The one who lifts me when I fall.<br>
+        My bestie, my joy, my heart’s delight,<br>
+        With you, everything feels just right. 💙
+      </div>
+    </div>
+    <div id="kdrama" class="tab-content">
+      <h2>Korean Drama Fan! 🎬</h2>
+      <span class="emoji">🇰🇷💙🍜</span>
+      <p>
+        Manyaaa loves Korean dramas!<br>
+        From heart-fluttering romances to epic stories,<br>
+        She’s always ready for a K-drama binge.<br>
+        <b>Her favorite way to relax!</b>
+      </p>
+    </div>
+  </div>
+  <script>
+    function showTab(tabId, event) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    function createFlyingHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'flying-heart';
+      heart.innerHTML = '💖';
+      document.body.appendChild(heart);
+      setTimeout(() => {
+        heart.remove();
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
